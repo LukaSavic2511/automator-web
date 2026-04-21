@@ -1,134 +1,116 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Download,
-  Monitor,
-  CheckCircle,
-  Package,
-  Clock,
-  AlertCircle,
-  ArrowRight,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
-  title: "Download",
-  description: "Download the latest version of Automator for Windows.",
+  title: "Preuzimanje",
+  description: "Preuzmite najnoviju verziju Automatora za Windows.",
 };
 
 const CURRENT_VERSION = "1.0.0";
-const RELEASE_DATE = "April 20, 2025";
+const RELEASE_DATE = "20. april 2026.";
 
-const systemRequirements = [
-  { label: "OS", value: "Windows 10 or Windows 11 (64-bit)" },
-  { label: "Runtime", value: ".NET 8 Desktop Runtime (included in installer)" },
-  { label: "RAM", value: "4 GB minimum, 8 GB recommended" },
-  { label: "Disk", value: "200 MB free disk space" },
-  { label: "Network", value: "Internet connection for token validation" },
+const requirements = [
+  { label: "OS", value: "Windows 10 ili Windows 11 (64-bit)" },
+  { label: "Runtime", value: ".NET 8 Desktop Runtime (uključen u instalaciju)" },
+  { label: "RAM", value: "4 GB minimum, 8 GB preporučeno" },
+  { label: "Disk", value: "200 MB slobodnog prostora" },
+  { label: "Mreža", value: "Internet veza za validaciju tokena" },
 ];
 
 const changelog = [
   {
     version: "1.0.0",
-    date: "April 20, 2025",
-    tag: "Latest",
+    date: "20. april 2026.",
+    isLatest: true,
     changes: [
-      "Initial public release",
-      "PDF invoice parsing with automatic field extraction",
-      "Bank statement (izvod) conversion to XML",
-      "Watch folder mode with real-time processing",
-      "MEF and SEF XML output format support",
-      "Multi-company configuration",
-      "System tray background mode",
-      "Auto-update notifications",
+      "Inicijalno javno izdanje",
+      "Parsiranje PDF faktura sa automatskim prepoznavanjem polja",
+      "Konverzija bankovskih izvoda u XML",
+      "Watch folder mod sa obradom u realnom vremenu",
+      "Podrška za MEF i UBL 2.1 XML izlazni format",
+      "Konfiguracija za više kompanija",
+      "Mod u pozadini (system tray)",
+      "Obaveštenja o automatskim ažuriranjima",
     ],
   },
 ];
 
 export default function DownloadPage() {
   return (
-    <div className="py-16 sm:py-24">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <div className="py-20 sm:py-28">
+      <div className="max-w-[860px] mx-auto px-6">
+
         {/* Header */}
         <div className="text-center mb-16">
-          <Badge variant="secondary" className="mb-4">
-            <Package className="h-3 w-3 mr-1" />
-            v{CURRENT_VERSION} — {RELEASE_DATE}
-          </Badge>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">
-            Download Automator
-          </h1>
-          <p className="text-lg text-slate-400 max-w-xl mx-auto">
-            The latest stable release for Windows. Includes .NET 8 runtime — no separate
-            install needed.
+          <div className="eyebrow mb-4">v{CURRENT_VERSION} — {RELEASE_DATE}</div>
+          <h1 className="display display-l text-white mb-4">Preuzmite Automator</h1>
+          <p className="text-[17px] text-fog-500 max-w-xl mx-auto">
+            Najnovije stabilno izdanje za Windows. Uključuje .NET 8 runtime — nema posebne instalacije.
           </p>
         </div>
 
         {/* Main download card */}
-        <div className="rounded-2xl border border-primary-600/40 bg-primary-600/10 p-8 mb-8 text-center">
-          <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-600/20 border border-primary-600/30 mb-6">
-            <Monitor className="h-8 w-8 text-primary-400" />
+        <div className="card p-8 mb-6 text-center relative overflow-hidden">
+          <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-80 h-48 bg-brand-500/[0.12] blur-3xl rounded-full pointer-events-none" />
+          <div className="relative">
+            <div className="mx-auto mb-5 h-16 w-16 rounded-2xl bg-brand-500/15 border border-brand-500/20 flex items-center justify-center text-brand-400">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 17h20M8 21h8"/>
+              </svg>
+            </div>
+            <h2 className="text-[22px] font-semibold tracking-tight text-white mb-1">
+              Automator Setup {CURRENT_VERSION}
+            </h2>
+            <p className="text-fog-500 text-[13.5px] mb-7">
+              Windows instalacija · ~45 MB · Uključuje .NET 8 runtime
+            </p>
+            <a href="/api/download/latest" className="btn btn-primary mx-auto">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 4v12m0 0 4-4m-4 4-4-4M4 19h16"/>
+              </svg>
+              Preuzmite Automator-Setup-{CURRENT_VERSION}.exe
+            </a>
+            <p className="mt-4 text-[12px] text-fog-700">
+              Preuzimanjem prihvatate Uslove korišćenja. SHA-256 kontrolni zbir dostupan ispod.
+            </p>
           </div>
-
-          <h2 className="text-2xl font-bold text-white mb-1">
-            Automator Setup {CURRENT_VERSION}
-          </h2>
-          <p className="text-slate-400 text-sm mb-6">
-            Windows installer &bull; ~45 MB &bull; Includes .NET 8 runtime
-          </p>
-
-          <a
-            href={`/api/download/latest`}
-            className="inline-flex"
-          >
-            <Button size="xl" className="gap-3 text-base">
-              <Download className="h-5 w-5" />
-              Download Automator-Setup-{CURRENT_VERSION}.exe
-            </Button>
-          </a>
-
-          <p className="mt-4 text-xs text-slate-500">
-            By downloading you agree to the Terms of Service. SHA-256 checksum available
-            below.
-          </p>
         </div>
 
         {/* Trial CTA */}
-        <div className="rounded-xl border border-slate-700/50 bg-slate-800/40 px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 mb-12">
+        <div className="card px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 mb-14">
           <div className="flex items-start gap-3">
-            <AlertCircle className="h-5 w-5 text-amber-400 mt-0.5 shrink-0" />
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-amber-400 mt-0.5 shrink-0">
+              <circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/>
+            </svg>
             <div>
-              <p className="text-sm font-medium text-white">Need an API token first?</p>
-              <p className="text-sm text-slate-400">
-                Start a free 14-day trial to get your token before installing.
-              </p>
+              <p className="text-[14px] font-medium text-white">Trebate API token?</p>
+              <p className="text-[13px] text-fog-500">Pokrenite besplatni 14-dnevni trial i dobijte token pre instalacije.</p>
             </div>
           </div>
-          <Link href="/trial" className="shrink-0">
-            <Button variant="outline" size="sm">
-              Get free trial token
-              <ArrowRight className="h-4 w-4" />
-            </Button>
+          <Link href="/trial" className="btn btn-ghost text-[13.5px] py-2 px-4 shrink-0">
+            Dobijte trial token
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14m-6-6 6 6-6 6"/>
+            </svg>
           </Link>
         </div>
 
         {/* System requirements */}
-        <section className="mb-12">
-          <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-            <Monitor className="h-5 w-5 text-primary-400" />
-            System requirements
+        <section className="mb-14">
+          <h2 className="text-[18px] font-semibold text-white mb-5 flex items-center gap-2">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-brand-400">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 17h20M8 21h8"/>
+            </svg>
+            Sistemski zahtevi
           </h2>
-          <div className="rounded-xl border border-slate-700/50 bg-slate-800/40 overflow-hidden">
-            {systemRequirements.map((req, i) => (
+          <div className="card overflow-hidden">
+            {requirements.map((req, i) => (
               <div
                 key={req.label}
-                className={`flex items-center justify-between px-5 py-3.5 text-sm ${
-                  i < systemRequirements.length - 1 ? "border-b border-slate-700/50" : ""
-                }`}
+                className={`flex items-center justify-between px-5 py-3.5 text-[13.5px] ${i < requirements.length - 1 ? "border-b border-white/5" : ""}`}
               >
-                <span className="text-slate-400 font-medium w-24">{req.label}</span>
-                <span className="text-slate-200 text-right">{req.value}</span>
+                <span className="text-fog-500 w-24 shrink-0">{req.label}</span>
+                <span className="text-fog-300 text-right">{req.value}</span>
               </div>
             ))}
           </div>
@@ -136,26 +118,33 @@ export default function DownloadPage() {
 
         {/* Changelog */}
         <section>
-          <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-            <Clock className="h-5 w-5 text-primary-400" />
-            Release notes
+          <h2 className="text-[18px] font-semibold text-white mb-5 flex items-center gap-2" id="changelog">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-brand-400">
+              <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+            </svg>
+            Beleške o izdanju
           </h2>
-          <div className="space-y-6">
-            {changelog.map((release) => (
-              <div
-                key={release.version}
-                className="rounded-xl border border-slate-700/50 bg-slate-800/40 p-6"
-              >
+          <div className="space-y-5">
+            {changelog.map((rel) => (
+              <div key={rel.version} className="card p-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="text-lg font-bold text-white">v{release.version}</span>
-                  {release.tag === "Latest" && <Badge variant="success">Latest</Badge>}
-                  <span className="text-sm text-slate-400 ml-auto">{release.date}</span>
+                  <span className="text-[17px] font-semibold text-white">v{rel.version}</span>
+                  {rel.isLatest && (
+                    <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-400/20 uppercase tracking-widest">
+                      najnovije
+                    </span>
+                  )}
+                  <span className="text-[13px] text-fog-600 ml-auto">{rel.date}</span>
                 </div>
                 <ul className="space-y-2">
-                  {release.changes.map((change) => (
-                    <li key={change} className="flex items-start gap-2 text-sm text-slate-300">
-                      <CheckCircle className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" />
-                      {change}
+                  {rel.changes.map((c) => (
+                    <li key={c} className="flex items-start gap-2.5 text-[13.5px] text-fog-300">
+                      <span className="h-5 w-5 rounded-md bg-brand-500/15 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M4 12.5 10 18 20 7"/>
+                        </svg>
+                      </span>
+                      {c}
                     </li>
                   ))}
                 </ul>

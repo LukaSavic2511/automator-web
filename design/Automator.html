@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Automator — PDF u XML, automatski</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        },
+        colors: {
+          ink: {
+            0: '#07080A',
+            50: '#0A0B0D',
+            100: '#0E0F12',
+            200: '#141619',
+            300: '#1C1F24',
+            400: '#22262D',
+            500: '#2A2F37',
+          },
+          fog: {
+            100: '#F5F6F7',
+            300: '#C9CBD1',
+            500: '#9AA0AA',
+            600: '#7B8088',
+            700: '#585C63',
+          },
+          brand: {
+            400: '#4C7DFF',
+            500: '#2563EB',
+            600: '#1E51D0',
+            700: '#1A46B5',
+          },
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  :root { color-scheme: dark; }
+  html, body { background: #07080A; }
+  body {
+    font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    color: #E7E9EE;
+  }
+  .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  /* ========== BACKGROUND GRID ========== */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-grid-fine {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
+  }
+  .mask-radial {
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 0%, transparent 80%);
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 0%, transparent 80%);
+  }
+
+  /* ========== DISPLAY TYPE ========== */
+  .display {
+    font-family: 'Geist', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+  .display-xl { font-size: clamp(44px, 7.5vw, 112px); }
+  .display-l  { font-size: clamp(36px, 4.6vw, 64px); }
+  .display-m  { font-size: clamp(26px, 3.2vw, 42px); }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7B8088;
+  }
+
+  /* ========== BUTTONS ========== */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: #2563EB;
+    color: white;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.22),
+      inset 0 -1px 0 rgba(0,0,0,0.20),
+      0 1px 0 rgba(0,0,0,0.4),
+      0 10px 30px -10px rgba(37,99,235,0.55);
+  }
+  .btn-primary:hover { background: #3771F3; transform: translateY(-1px); box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.22),
+      inset 0 -1px 0 rgba(0,0,0,0.20),
+      0 1px 0 rgba(0,0,0,0.4),
+      0 16px 40px -10px rgba(37,99,235,0.7); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.02);
+    color: #E7E9EE;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.14); }
+
+  /* ========== CARDS ========== */
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+  }
+  .card-hover { transition: background .2s, border-color .2s; }
+  .card-hover:hover { border-color: rgba(255,255,255,0.13); background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)); }
+
+  /* ========== APP WINDOW ========== */
+  .app-shadow {
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.06) inset,
+      0 0 0 1px rgba(255,255,255,0.05),
+      0 40px 80px -20px rgba(0,0,0,0.6),
+      0 80px 180px -40px rgba(37,99,235,0.25);
+  }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .float { animation: float 7s ease-in-out infinite; }
+
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.85); }
+  }
+  .pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(37,99,235,0.15), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2.4s ease-in-out infinite;
+  }
+
+  /* scroll-fade */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* progress bar */
+  @keyframes progress {
+    0% { width: 0%; }
+    100% { width: 100%; }
+  }
+
+  /* hero glow */
+  .hero-glow {
+    position: absolute;
+    width: 900px; height: 600px;
+    left: 50%; top: -120px; transform: translateX(-50%);
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(37,99,235,0.35), transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  /* small separators */
+  .vline { background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.09) 30%, rgba(255,255,255,0.09) 70%, transparent); }
+  .hline { background: linear-gradient(to right, transparent, rgba(255,255,255,0.09) 20%, rgba(255,255,255,0.09) 80%, transparent); }
+
+  /* bouncing file drop indicator */
+  @keyframes dropin {
+    0%   { transform: translateY(-22px); opacity: 0; }
+    30%  { opacity: 1; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  .dropin { animation: dropin 0.55s cubic-bezier(.2,.9,.3,1.1) both; }
+
+  @keyframes fadeout { to { opacity: 0; transform: translateY(4px); } }
+
+  /* typing caret for xml preview */
+  @keyframes caret { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  .caret { animation: caret 1s steps(1) infinite; }
+
+  /* scrollbar-free */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+
+  /* Tweaks panel */
+  .tweaks {
+    position: fixed; right: 16px; bottom: 16px; z-index: 60;
+    width: 288px; background: rgba(14,15,18,0.96);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 13px;
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.6);
+    display: none;
+  }
+  .tweaks.open { display: block; }
+  .tweaks h4 { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #7B8088; margin-bottom: 6px; }
+  .swatch { height: 28px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; }
+  .swatch.sel { outline: 2px solid white; outline-offset: 2px; }
+</style>
+
+<script type="application/json" id="copy-sr">
+{"ok": true}
+</script>
+</head>
+<body class="bg-ink-0">
+
+<div id="root"></div>
+
+<!-- React + Babel -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="./automator/icons.jsx"></script>
+<script type="text/babel" src="./automator/appmock.jsx"></script>
+<script type="text/babel" src="./automator/sections.jsx"></script>
+<script type="text/babel" src="./automator/app.jsx"></script>
+
+</body>
+</html>

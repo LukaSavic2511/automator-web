@@ -10,23 +10,32 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: "#2563EB",
-          50: "#eff6ff",
-          100: "#dbeafe",
-          200: "#bfdbfe",
-          300: "#93c5fd",
-          400: "#60a5fa",
-          500: "#3b82f6",
-          600: "#2563EB",
-          700: "#1d4ed8",
-          800: "#1e40af",
-          900: "#1e3a8a",
-          950: "#172554",
+        ink: {
+          0:   "#07080A",
+          50:  "#0A0B0D",
+          100: "#0E0F12",
+          200: "#141619",
+          300: "#1C1F24",
+          400: "#22262D",
+          500: "#2A2F37",
+        },
+        fog: {
+          100: "#F5F6F7",
+          300: "#C9CBD1",
+          500: "#9AA0AA",
+          600: "#7B8088",
+          700: "#585C63",
+        },
+        brand: {
+          400: "#4C7DFF",
+          500: "#2563EB",
+          600: "#1E51D0",
+          700: "#1A46B5",
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
       },
     },
   },

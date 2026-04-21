@@ -5,31 +5,26 @@ import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: {
-    default: "Automator — PDF to XML for Serbian Accounting",
+    default: "Automator — PDF u XML za srpsko računovodstvo",
     template: "%s | Automator",
   },
   description:
-    "Automate PDF invoice and bank statement conversion to XML for Serbian accounting and ERP systems. Save hours of manual data entry every day.",
-  keywords: ["XML konverzija", "PDF fakture", "srpsko računovodstvo", "ERP automatizacija", "MEF XML"],
+    "Automatizirajte konverziju PDF faktura i bankovskih izvoda u XML za srpske računovodstvene i ERP sisteme. Uštedite sate ručnog unosa svaki dan.",
+  keywords: ["XML konverzija", "PDF fakture", "srpsko računovodstvo", "ERP automatizacija", "UBL XML", "eFaktura"],
   openGraph: {
     type: "website",
     locale: "sr_RS",
     url: process.env.NEXT_PUBLIC_APP_URL,
     siteName: "Automator",
-    title: "Automator — PDF to XML for Serbian Accounting",
-    description:
-      "Automate PDF invoice and bank statement conversion to XML for Serbian accounting and ERP systems.",
+    title: "Automator — PDF u XML za srpsko računovodstvo",
+    description: "Automatizujte konverziju PDF faktura u XML za srpske ERP sisteme.",
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="sr" className="dark scroll-smooth">
-      <body className="min-h-screen flex flex-col">
+    <html lang="sr" className="scroll-smooth">
+      <body className="min-h-screen flex flex-col bg-ink-0 text-[#E7E9EE]">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -1,88 +1,104 @@
 import type { Metadata } from "next";
-import { CheckCircle, Clock, Shield, Zap } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { TrialForm } from "./TrialForm";
 
 export const metadata: Metadata = {
-  title: "Start Free Trial",
-  description:
-    "Start a 14-day free trial of Automator. No credit card required. Get your API token instantly.",
+  title: "Pokrenite trial",
+  description: "14-dnevni besplatni trial Automatora. Bez kreditne kartice. API token stiže odmah.",
 };
 
 const benefits = [
   {
-    icon: Zap,
-    title: "Full-featured access",
-    description: "All features unlocked for 14 days.",
+    icon: (
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m13 3-8 11h6l-1 7 8-11h-6l1-7Z"/>
+      </svg>
+    ),
+    title: "Pun pristup",
+    desc: "Sve funkcije aktivne 14 dana.",
   },
   {
-    icon: Clock,
-    title: "14-day trial",
-    description: "No auto-charge. Trial simply expires.",
+    icon: (
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+      </svg>
+    ),
+    title: "14 dana",
+    desc: "Nema automatske naplate.",
   },
   {
-    icon: Shield,
-    title: "No credit card",
-    description: "Enter payment details only if you upgrade.",
+    icon: (
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 3 4.5 6v6c0 5 3.5 8 7.5 9 4-1 7.5-4 7.5-9V6L12 3Z"/>
+        <path d="m9.5 12.2 1.8 1.8 3.2-3.6"/>
+      </svg>
+    ),
+    title: "Bez kartice",
+    desc: "Unesite podatke plaćanja samo ako nadogradite.",
   },
   {
-    icon: CheckCircle,
-    title: "Token by email",
-    description: "Your API token arrives in seconds.",
+    icon: (
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+      </svg>
+    ),
+    title: "Token odmah",
+    desc: "Stiže na email za 2–3 minuta.",
   },
 ];
 
 export default function TrialPage() {
   return (
-    <div className="py-16 sm:py-24">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+    <div className="py-20 sm:py-28">
+      <div className="max-w-[1060px] mx-auto px-6">
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
+
           {/* Left: copy */}
           <div>
-            <Badge variant="secondary" className="mb-4">
-              14-day free trial
-            </Badge>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-6 leading-tight">
-              Try Automator free
-              <br />
-              for 14 days
+            <div className="eyebrow mb-4">14-dnevni besplatni trial</div>
+            <h1 className="display display-l text-white mb-6 leading-tight">
+              Probajte Automator
+              <br />besplatno 14 dana
             </h1>
-            <p className="text-lg text-slate-400 mb-8 leading-relaxed">
-              Create an account and get your API token instantly by email. Install Automator,
-              enter the token, and you&apos;re converting PDFs to XML within minutes.
+            <p className="text-[16px] text-fog-500 mb-10 leading-relaxed">
+              Kreirajte nalog i dobijte API token odmah na email. Instalirajte Automator,
+              unesite token i za par minuta konvertujete prve PDF-ove u XML.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {benefits.map((b) => (
                 <div key={b.title} className="flex items-start gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-600/15 border border-primary-600/20 shrink-0">
-                    <b.icon className="h-4 w-4 text-primary-400" />
+                  <div className="h-8 w-8 rounded-lg bg-brand-500/15 border border-brand-500/20 flex items-center justify-center text-brand-400 shrink-0">
+                    {b.icon}
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-white">{b.title}</p>
-                    <p className="text-xs text-slate-400">{b.description}</p>
+                    <p className="text-[14px] font-semibold text-white">{b.title}</p>
+                    <p className="text-[12.5px] text-fog-500">{b.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-10 rounded-xl border border-slate-700/50 bg-slate-800/40 p-5">
-              <p className="text-sm font-semibold text-white mb-1">After your trial</p>
-              <p className="text-sm text-slate-400">
-                Your trial expires without any charge. Upgrade to a paid plan to keep your
-                token active and continue converting documents.
+            <div className="mt-10 card p-5">
+              <p className="text-[14px] font-medium text-white mb-1">Nakon trialа</p>
+              <p className="text-[13.5px] text-fog-500 leading-relaxed">
+                Trial ističe bez ikakve naplate. Prešite na plaćeni plan da biste zadržali
+                aktivni token i nastavili sa konverzijama.
               </p>
             </div>
           </div>
 
           {/* Right: form */}
-          <div className="rounded-2xl border border-slate-700/50 bg-slate-800/40 p-8">
-            <h2 className="text-xl font-bold text-white mb-1">Create your account</h2>
-            <p className="text-sm text-slate-400 mb-6">
-              Takes 30 seconds. Your token will be emailed immediately.
-            </p>
-            <TrialForm />
+          <div className="card p-8 relative overflow-hidden">
+            <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-brand-500/[0.08] blur-3xl pointer-events-none" />
+            <div className="relative">
+              <h2 className="text-[19px] font-semibold text-white mb-1">Kreirajte nalog</h2>
+              <p className="text-[13.5px] text-fog-500 mb-6">
+                Traje 30 sekundi. Token stiže odmah.
+              </p>
+              <TrialForm />
+            </div>
           </div>
+
         </div>
       </div>
     </div>

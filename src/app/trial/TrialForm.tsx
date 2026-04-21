@@ -1,10 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle, Loader2, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 
 interface FormState {
   name: string;
@@ -32,35 +28,33 @@ export function TrialForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-
       const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Something went wrong. Please try again.");
-      }
-
+      if (!res.ok) throw new Error(data.error || "Greška. Pokušajte ponovo.");
       setStatus("success");
     } catch (err) {
       setStatus("error");
-      setErrorMsg(err instanceof Error ? err.message : "An unexpected error occurred.");
+      setErrorMsg(err instanceof Error ? err.message : "Neočekivana greška.");
     }
   };
 
   if (status === "success") {
     return (
-      <div className="text-center py-8">
-        <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600/15 border border-emerald-600/30 mb-6">
-          <CheckCircle className="h-8 w-8 text-emerald-400" />
+      <div className="text-center py-6">
+        <div className="mx-auto mb-5 h-14 w-14 rounded-full bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-400">
+            <path d="M4 12.5 10 18 20 7"/>
+          </svg>
         </div>
-        <h3 className="text-2xl font-bold text-white mb-3">Check your email!</h3>
-        <p className="text-slate-400 max-w-sm mx-auto">
-          We&apos;ve sent your API token and setup instructions to{" "}
-          <span className="text-white font-medium">{form.email}</span>. Your 14-day trial
-          starts now.
+        <h3 className="text-[20px] font-semibold text-white mb-2">Proverite email!</h3>
+        <p className="text-fog-500 text-[14px] max-w-xs mx-auto leading-relaxed">
+          Poslali smo vaš API token na{" "}
+          <span className="text-white font-medium">{form.email}</span>. Trial od 14 dana počinje sada.
         </p>
-        <div className="mt-6 rounded-lg border border-slate-700 bg-slate-800/60 px-4 py-3 inline-block">
-          <p className="text-xs text-slate-400">
-            Next step: <a href="/download" className="text-primary-400 hover:underline">Download Automator</a> and enter your token.
+        <div className="mt-5 card px-4 py-3 inline-block">
+          <p className="text-[12px] text-fog-500">
+            Sledeći korak:{" "}
+            <a href="/download" className="text-brand-400 hover:underline">preuzmite Automator</a>{" "}
+            i unesite token.
           </p>
         </div>
       </div>
@@ -68,78 +62,70 @@ export function TrialForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-1.5">
-        <Label htmlFor="name">Full name</Label>
-        <Input
-          id="name"
-          name="name"
-          type="text"
+        <label className="eyebrow" style={{ fontSize: "10px" }} htmlFor="name">Ime i prezime</label>
+        <input
+          id="name" name="name" type="text"
           placeholder="Marko Petrović"
-          value={form.name}
-          onChange={handleChange}
-          required
-          minLength={2}
-          disabled={status === "loading"}
+          value={form.name} onChange={handleChange}
+          required minLength={2} disabled={status === "loading"}
+          className="field-input"
         />
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="email">Work email</Label>
-        <Input
-          id="email"
-          name="email"
-          type="email"
+        <label className="eyebrow" style={{ fontSize: "10px" }} htmlFor="email">Poslovni email</label>
+        <input
+          id="email" name="email" type="email"
           placeholder="marko@firma.rs"
-          value={form.email}
-          onChange={handleChange}
-          required
-          disabled={status === "loading"}
+          value={form.email} onChange={handleChange}
+          required disabled={status === "loading"}
+          className="field-input"
         />
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="company">Company name</Label>
-        <Input
-          id="company"
-          name="company"
-          type="text"
+        <label className="eyebrow" style={{ fontSize: "10px" }} htmlFor="company">Naziv kompanije</label>
+        <input
+          id="company" name="company" type="text"
           placeholder="Firma d.o.o."
-          value={form.company}
-          onChange={handleChange}
-          required
-          minLength={2}
-          disabled={status === "loading"}
+          value={form.company} onChange={handleChange}
+          required minLength={2} disabled={status === "loading"}
+          className="field-input"
         />
       </div>
 
       {status === "error" && (
-        <div className="rounded-lg border border-red-600/30 bg-red-600/10 px-4 py-3 text-sm text-red-400">
+        <div className="rounded-lg border border-red-500/25 bg-red-500/[0.08] px-4 py-3 text-[13px] text-red-400">
           {errorMsg}
         </div>
       )}
 
-      <Button
+      <button
         type="submit"
-        size="lg"
-        className="w-full"
         disabled={status === "loading"}
+        className="btn btn-primary w-full justify-center mt-2"
       >
         {status === "loading" ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            Starting your trial…
+            <svg viewBox="0 0 24 24" width="15" height="15" className="animate-spin" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <circle cx="12" cy="12" r="9" strokeDasharray="18 60"/>
+            </svg>
+            Kreiram nalog…
           </>
         ) : (
           <>
-            Start Free Trial
-            <ArrowRight className="h-4 w-4" />
+            Kreirajte nalog
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14m-6-6 6 6-6 6"/>
+            </svg>
           </>
         )}
-      </Button>
+      </button>
 
-      <p className="text-xs text-slate-500 text-center">
-        By signing up you agree to our Terms of Service. No credit card required.
+      <p className="text-[12px] text-fog-700 text-center">
+        Prihvatate Uslove korišćenja. Bez kreditne kartice.
       </p>
     </form>
   );
