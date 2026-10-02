@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 
 const SAMPLE_FILES = [
   { name: "Faktura-2026-0412.pdf", issuer: "MT-Komerc d.o.o.", amount: "284.500,00 RSD", kind: "doc" },
-  { name: "Izvod-Raiffeisen-04.pdf", issuer: "Raiffeisen Banka", amount: "12 stavki", kind: "bank" },
+  { name: "Izvod-Intesa-04.pdf", issuer: "Banca Intesa", amount: "12 stavki", kind: "bank" },
   { name: "Faktura-Telekom-0399.pdf", issuer: "Telekom Srbija a.d.", amount: "4.829,00 RSD", kind: "doc" },
   { name: "Faktura-BIRO-0214.pdf", issuer: "Biro Plus d.o.o.", amount: "73.220,00 RSD", kind: "doc" },
   { name: "Izvod-Erste-04.pdf", issuer: "Erste Bank", amount: "8 stavki", kind: "bank" },

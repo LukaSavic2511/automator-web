@@ -65,7 +65,7 @@ export default function DocsPage() {
               <Link href="/trial" className="text-brand-400 hover:underline font-medium">
                 Pokrenite besplatni trial
               </Link>{" "}
-              — token stiže na email za par minuta.
+              — javićemo vam se sa pristupnim podacima.
             </p>
           </div>
         </div>
@@ -83,14 +83,14 @@ export default function DocsPage() {
           <p className="text-fog-500 text-[14px] leading-relaxed mb-4">
             Preuzmite najnoviju instalaciju sa{" "}
             <Link href="/download" className="text-brand-400 hover:underline">stranice za preuzimanje</Link>.
-            Pokrenite <span className="font-mono text-fog-300 text-[13px]">Automator-Setup-1.0.0.exe</span>.
+            Pokrenite <span className="font-mono text-fog-300 text-[13px]">Automator-Setup-1.0.0.msi</span>.
           </p>
           <div className="card p-4 text-[13px]">
             <p className="text-fog-500 mb-2">Instalacija automatski:</p>
             <ul className="space-y-1.5">
               {[
                 "Instalira Automator u C:\\Program Files\\Automator",
-                "Instalira .NET 8 Desktop Runtime (ako nije prisutan)",
+                "Instalira .NET 9 Desktop Runtime (ako nije prisutan)",
                 "Dodaje Automator u Windows pokretanje (može se isključiti)",
                 "Kreira prečicu na Desktopu",
               ].map((item) => (
@@ -120,7 +120,7 @@ export default function DocsPage() {
         >
           <p className="text-fog-500 text-[14px] leading-relaxed mb-4">
             Prilikom prvog pokretanja, Automator će tražiti API token.
-            Kopirajte ga iz welcome emaila i nalepite.
+            Nalepite token koji ste dobili od nas.
           </p>
           <div className="card overflow-hidden mb-4">
             <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/5 bg-white/[0.02]">
@@ -219,7 +219,7 @@ export default function DocsPage() {
             <p className="text-[14px] font-semibold text-emerald-300 mb-1">Konverzija uspešna!</p>
             <p className="text-[13.5px] text-fog-400 leading-relaxed">
               XML fajl je spreman za uvoz u vaš računovodstveni sistem (Pantheon, Minimax ili
-              bilo koji sistem koji prihvata MEF/UBL 2.1 XML). Pogledajte Automator dashboard za
+              bilo koji sistem koji prihvata UBL 2.1 XML). Pogledajte Automator dashboard za
               status i logove.
             </p>
           </div>
@@ -232,7 +232,7 @@ export default function DocsPage() {
             {[
               {
                 q: "Validacija tokena ne prolazi",
-                a: "Proverite internet vezu. Uverite se da ste kopirali ceo token iz emaila — treba da ima 36 karaktera u UUID formatu.",
+                a: "Proverite internet vezu. Uverite se da ste nalepili ceo token koji ste dobili, bez razmaka na početku ili kraju.",
               },
               {
                 q: "PDF se ne konvertuje",

@@ -3,7 +3,7 @@ import { TrialForm } from "./TrialForm";
 
 export const metadata: Metadata = {
   title: "Pokrenite trial",
-  description: "14-dnevni besplatni trial Automatora. Bez kreditne kartice. API token stiže odmah.",
+  description: "Besplatni trial Automatora. Bez kreditne kartice. Javljamo se sa pristupnim podacima ubrzo.",
 };
 
 const benefits = [
@@ -14,7 +14,7 @@ const benefits = [
       </svg>
     ),
     title: "Pun pristup",
-    desc: "Sve funkcije aktivne 14 dana.",
+    desc: "Sve funkcije aktivne tokom triala.",
   },
   {
     icon: (
@@ -22,7 +22,7 @@ const benefits = [
         <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
       </svg>
     ),
-    title: "14 dana",
+    title: "Bez obaveza",
     desc: "Nema automatske naplate.",
   },
   {
@@ -41,8 +41,8 @@ const benefits = [
         <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
       </svg>
     ),
-    title: "Token odmah",
-    desc: "Stiže na email za 2–3 minuta.",
+    title: "Brz pristup",
+    desc: "Javljamo se sa tokenom u najkraćem roku.",
   },
 ];
 
@@ -54,14 +54,14 @@ export default function TrialPage() {
 
           {/* Left: copy */}
           <div>
-            <div className="eyebrow mb-4">14-dnevni besplatni trial</div>
+            <div className="eyebrow mb-4">Besplatni trial</div>
             <h1 className="display display-l text-white mb-6 leading-tight">
               Probajte Automator
-              <br />besplatno 14 dana
+              <br />besplatno
             </h1>
             <p className="text-[16px] text-fog-500 mb-10 leading-relaxed">
-              Kreirajte nalog i dobijte API token odmah na email. Instalirajte Automator,
-              unesite token i za par minuta konvertujete prve PDF-ove u XML.
+              Prijavite se za trial — javićemo vam se sa API tokenom u najkraćem roku.
+              Instalirajte Automator, unesite token i za par minuta konvertujete prve PDF-ove u XML.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -93,7 +93,7 @@ export default function TrialPage() {
             <div className="relative">
               <h2 className="text-[19px] font-semibold text-white mb-1">Kreirajte nalog</h2>
               <p className="text-[13.5px] text-fog-500 mb-6">
-                Traje 30 sekundi. Token stiže odmah.
+                Traje 30 sekundi. Javićemo vam se sa pristupom.
               </p>
               <TrialForm />
             </div>

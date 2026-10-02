@@ -9,14 +9,14 @@ const ITEMS = [
   },
   {
     q: "Koje banke su podržane za izvode?",
-    a: "Raiffeisen i Erste su out-of-the-box. Druge banke dodajemo na zahtev — pošaljite nam tri uzorka PDF izvoda i aktiviramo podršku u roku od nekoliko dana.",
+    a: "AIK, Erste, Halkbank, Intesa i NLB su podržane iz koraka. Ostale banke dodajemo na zahtev — pošaljite nam tri uzorka PDF izvoda i aktiviramo podršku u roku od nekoliko dana.",
   },
   {
     q: "Da li XML prolazi validaciju na eFaktura portalu?",
     a: "Da. Svaki fajl validiramo po zvaničnoj XSD šemi pre nego što se zapiše. Fajlovi koji ne prođu validaciju završe u /proveri fascikli sa opisom greške.",
   },
   {
-    q: "Šta se dešava nakon 14 dana?",
+    q: "Šta se dešava kad trial istekne?",
     a: "Konverzije se zaustavljaju dok ne pređete na plaćeni plan. Vaša podešavanja ostaju netaknuta i nastavljate tamo gde ste stali.",
   },
 ];

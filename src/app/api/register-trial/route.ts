@@ -44,7 +44,14 @@ export async function POST(req: NextRequest) {
 
     const token = rows[0].token as string;
 
-    await sendTrialWelcomeEmail({ name, email, token });
+    // Best-effort welcome email. The registration is already committed to the
+    // DB above, and onboarding is handled manually (AdminCLI), so a failed or
+    // unconfigured email (e.g. missing RESEND_API_KEY) must NOT fail the request.
+    try {
+      await sendTrialWelcomeEmail({ name, email, token });
+    } catch (emailErr) {
+      console.error("[register-trial] welcome email failed (non-fatal):", emailErr);
+    }
 
     return NextResponse.json({ success: true });
   } catch (err) {
