@@ -106,7 +106,7 @@ function Hero() {
             Preuzmite besplatno
           </Link>
           <Link href="/trial" className="btn btn-ghost">
-            Pokrenite 14-dnevni trial
+            Pokrenite besplatni trial
             <IcArrow size={15} />
           </Link>
         </div>
@@ -114,7 +114,7 @@ function Hero() {
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 mt-5 text-[12.5px] text-fog-600">
           <span className="inline-flex items-center gap-1.5"><IcWin size={13} /> Windows 10 / 11</span>
           <span className="h-1 w-1 rounded-full bg-white/15" />
-          <span>Trial 14 dana · bez kartice</span>
+          <span>Besplatni trial · bez kartice</span>
           <span className="h-1 w-1 rounded-full bg-white/15" />
           <span className="inline-flex items-center gap-1.5"><IcShield size={13} /> eFaktura kompatibilno</span>
         </div>
@@ -147,8 +147,8 @@ function TrustBar() {
   const items = [
     { label: "eFaktura standard RS", icon: <IcShield size={15} /> },
     { label: "UBL 2.1", icon: <IcDoc size={15} /> },
-    { label: "Raiffeisen izvodi", icon: <IcBank size={15} /> },
-    { label: "Erste izvodi", icon: <IcBank size={15} /> },
+    { label: "AIK · Erste · Halkbank", icon: <IcBank size={15} /> },
+    { label: "Intesa · NLB izvodi", icon: <IcBank size={15} /> },
     { label: "Windows 10 / 11", icon: <IcWin size={15} /> },
     { label: "API token", icon: <IcKey size={15} /> },
   ];
@@ -175,14 +175,14 @@ function HowItWorks() {
     {
       n: "01",
       title: "Instalirajte i unesite API token",
-      body: "Preuzmite instalaciju, pokrenite je i unesite token iz trial emaila. Traje manje od dva minuta.",
+      body: "Preuzmite instalaciju, pokrenite je i unesite token koji vam pošaljemo. Traje manje od dva minuta.",
       mono: "setx AUTOMATOR_TOKEN  auto_xxx1k",
       icon: <IcKey size={20} />,
     },
     {
       n: "02",
       title: "Podesite fasciklu koju Automator prati",
-      body: "Izaberite fasciklu gde stižu vaši PDF-ovi — fakture, bankovski izvodi, ugovori.",
+      body: "Izaberite fasciklu gde stižu vaši PDF-ovi — fakture i bankovski izvodi.",
       mono: "C:\\Računovodstvo\\Dolazno",
       icon: <IcFolder size={20} />,
     },
@@ -303,10 +303,10 @@ function Features() {
   const feats = [
     { icon: <IcDoc size={18} />, title: "PDF fakture → UBL 2.1 XML", body: "Pun opseg polja iz srpske e-fakture: prodavac, kupac, stavke, PDV stope, rokovi, pozivi na broj." },
     { icon: <IcBank size={18} />, title: "PDF bankovski izvodi → XML", body: "Svaka stavka izvoda pretvara se u strukturirani zapis za knjiženje u vaš računovodstveni sistem." },
-    { icon: <IcShield size={18} />, title: "Raiffeisen & Erste podrška", body: "Unapred naučeno na formatima Raiffeisen i Erste banke. Dodajemo nove banke na zahtev." },
+    { icon: <IcShield size={18} />, title: "Podrška za 5 banaka", body: "Unapred naučeno na formatima AIK, Erste, Halkbank, Intesa i NLB banke. Ostale banke dodajemo na zahtev." },
     { icon: <IcFolder size={18} />, title: "Automatski folder watcher", body: "Nadgleda više fascikli istovremeno. Detektuje nove fajlove bez ručnog pokretanja." },
     { icon: <IcTray size={18} />, title: "Radi u pozadini (system tray)", body: "Minimalno trošenje resursa. Ikona u tray-u pokazuje status — zeleno znači da obrađuje." },
-    { icon: <IcKey size={18} />, title: "Siguran API token", body: "Jedinstveni token po nalogu, opoziv u jednom kliku. Šifrovan transport, nikakvi podaci se ne čuvaju." },
+    { icon: <IcKey size={18} />, title: "Siguran API token", body: "Jedinstveni token po nalogu, opoziv u jednom kliku. Šifrovan transport, ne čuvamo sadržaj vaših dokumenata." },
   ];
 
   return (
@@ -436,9 +436,9 @@ function TrialCTA() {
       <div className="max-w-[720px] mx-auto px-6 relative">
         <div className="reveal text-center mb-10">
           <div className="eyebrow mb-3">Probajte bez obaveze</div>
-          <h2 className="display display-l text-white">14-dnevni trial — besplatno</h2>
+          <h2 className="display display-l text-white">Besplatni trial</h2>
           <p className="mt-5 text-fog-500 text-[15px] max-w-md mx-auto">
-            Pun pristup, bez kartice. API token stiže na email za par minuta.
+            Pun pristup, bez kartice. Javićemo vam se sa pristupnim podacima.
           </p>
         </div>
 
@@ -447,7 +447,7 @@ function TrialCTA() {
           <div className="flex items-baseline justify-between mb-6 relative">
             <div>
               <div className="text-white text-[20px] font-semibold tracking-tight">Trial plan</div>
-              <div className="text-fog-600 text-[13px] mt-0.5">Puna funkcionalnost, 14 dana</div>
+              <div className="text-fog-600 text-[13px] mt-0.5">Puna funkcionalnost</div>
             </div>
             <div>
               <span className="display font-mono text-white" style={{ fontSize: "40px", letterSpacing: "-0.04em" }}>0</span>
@@ -457,12 +457,10 @@ function TrialCTA() {
 
           <div className="grid sm:grid-cols-2 gap-x-8 gap-y-2.5 relative">
             {[
-              "Neograničen broj konverzija",
               "PDF fakture i bankovski izvodi",
               "Folder watcher, višestruke fascikle",
               "Email podrška u roku od 24h",
-              "Raiffeisen, Erste i custom banke",
-              "Automatsko ažuriranje",
+              "AIK, Erste, Halkbank, Intesa, NLB + ostale na zahtev",
             ].map((f, i) => (
               <div key={i} className="flex items-center gap-2.5 text-[13.5px] text-fog-300">
                 <span className="h-5 w-5 rounded-md bg-brand-500/15 text-brand-400 flex items-center justify-center shrink-0">
@@ -484,7 +482,7 @@ function TrialCTA() {
             </Link>
           </div>
           <p className="mt-3 text-[12px] text-fog-700 text-center sm:text-left">
-            API token stiže u email za 2–3 minuta · bez kreditne kartice
+            Javićemo vam se sa pristupom · bez kreditne kartice
           </p>
         </div>
       </div>

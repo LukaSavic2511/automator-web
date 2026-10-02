@@ -45,16 +45,16 @@ export function TrialForm() {
             <path d="M4 12.5 10 18 20 7"/>
           </svg>
         </div>
-        <h3 className="text-[20px] font-semibold text-white mb-2">Proverite email!</h3>
+        <h3 className="text-[20px] font-semibold text-white mb-2">Primili smo vašu prijavu!</h3>
         <p className="text-fog-500 text-[14px] max-w-xs mx-auto leading-relaxed">
-          Poslali smo vaš API token na{" "}
-          <span className="text-white font-medium">{form.email}</span>. Trial od 14 dana počinje sada.
+          Vašu prijavu za{" "}
+          <span className="text-white font-medium">{form.email}</span> smo zabeležili. Javićemo vam se sa pristupnim podacima u najkraćem roku.
         </p>
         <div className="mt-5 card px-4 py-3 inline-block">
           <p className="text-[12px] text-fog-500">
-            Sledeći korak:{" "}
-            <a href="/download" className="text-brand-400 hover:underline">preuzmite Automator</a>{" "}
-            i unesite token.
+            U međuvremenu možete{" "}
+            <a href="/download" className="text-brand-400 hover:underline">preuzeti Automator</a>{" "}
+            — token unesite čim vam stigne.
           </p>
         </div>
       </div>

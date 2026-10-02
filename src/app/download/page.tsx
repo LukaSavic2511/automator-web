@@ -11,7 +11,8 @@ const RELEASE_DATE = "20. april 2026.";
 
 const requirements = [
   { label: "OS", value: "Windows 10 ili Windows 11 (64-bit)" },
-  { label: "Runtime", value: ".NET 8 Desktop Runtime (uključen u instalaciju)" },
+  { label: "Runtime", value: ".NET 9 Desktop Runtime (uključen u instalaciju)" },
+  { label: "Komponente", value: "Microsoft Edge WebView2 Runtime (za korisnički interfejs)" },
   { label: "RAM", value: "4 GB minimum, 8 GB preporučeno" },
   { label: "Disk", value: "200 MB slobodnog prostora" },
   { label: "Mreža", value: "Internet veza za validaciju tokena" },
@@ -27,10 +28,9 @@ const changelog = [
       "Parsiranje PDF faktura sa automatskim prepoznavanjem polja",
       "Konverzija bankovskih izvoda u XML",
       "Watch folder mod sa obradom u realnom vremenu",
-      "Podrška za MEF i UBL 2.1 XML izlazni format",
+      "Podrška za UBL 2.1 XML izlazni format",
       "Konfiguracija za više kompanija",
       "Mod u pozadini (system tray)",
-      "Obaveštenja o automatskim ažuriranjima",
     ],
   },
 ];
@@ -45,7 +45,7 @@ export default function DownloadPage() {
           <div className="eyebrow mb-4">v{CURRENT_VERSION} — {RELEASE_DATE}</div>
           <h1 className="display display-l text-white mb-4">Preuzmite Automator</h1>
           <p className="text-[17px] text-fog-500 max-w-xl mx-auto">
-            Najnovije stabilno izdanje za Windows. Uključuje .NET 8 runtime — nema posebne instalacije.
+            Najnovije stabilno izdanje za Windows. Uključuje .NET 9 runtime — nema posebne instalacije.
           </p>
         </div>
 
@@ -62,13 +62,13 @@ export default function DownloadPage() {
               Automator Setup {CURRENT_VERSION}
             </h2>
             <p className="text-fog-500 text-[13.5px] mb-7">
-              Windows instalacija · ~45 MB · Uključuje .NET 8 runtime
+              Windows instalacija · 63 MB · Uključuje .NET 9 runtime
             </p>
-            <a href="/api/download/latest" className="btn btn-primary mx-auto">
+            <a href="/AutomatorSetup.msi" download className="btn btn-primary mx-auto">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 4v12m0 0 4-4m-4 4-4-4M4 19h16"/>
               </svg>
-              Preuzmite Automator-Setup-{CURRENT_VERSION}.exe
+              Preuzmite Automator-Setup-{CURRENT_VERSION}.msi
             </a>
             <p className="mt-4 text-[12px] text-fog-700">
               Preuzimanjem prihvatate Uslove korišćenja. SHA-256 kontrolni zbir dostupan ispod.
@@ -84,7 +84,7 @@ export default function DownloadPage() {
             </svg>
             <div>
               <p className="text-[14px] font-medium text-white">Trebate API token?</p>
-              <p className="text-[13px] text-fog-500">Pokrenite besplatni 14-dnevni trial i dobijte token pre instalacije.</p>
+              <p className="text-[13px] text-fog-500">Pokrenite besplatni trial i dobijte token pre instalacije.</p>
             </div>
           </div>
           <Link href="/trial" className="btn btn-ghost text-[13.5px] py-2 px-4 shrink-0">
