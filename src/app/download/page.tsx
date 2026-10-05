@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "Preuzmite najnoviju verziju Automatora za Windows.",
 };
 
-const CURRENT_VERSION = "1.0.0";
+const CURRENT_VERSION = "1.0.1";
 const RELEASE_DATE = "20. april 2026.";
 
 const requirements = [
@@ -20,7 +20,7 @@ const requirements = [
 
 const changelog = [
   {
-    version: "1.0.0",
+    version: "1.0.1",
     date: "20. april 2026.",
     isLatest: true,
     changes: [
@@ -64,12 +64,20 @@ export default function DownloadPage() {
             <p className="text-fog-500 text-[13.5px] mb-7">
               Windows instalacija · 63 MB · Uključuje .NET 9 runtime
             </p>
-            <a href="/AutomatorSetup.msi" download className="btn btn-primary mx-auto">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 4v12m0 0 4-4m-4 4-4-4M4 19h16"/>
-              </svg>
-              Preuzmite Automator-Setup-{CURRENT_VERSION}.msi
-            </a>
+            <div className="flex flex-col items-center gap-3">
+              <a href="/AutomatorSetup.msi" download className="btn btn-primary">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 4v12m0 0 4-4m-4 4-4-4M4 19h16"/>
+                </svg>
+                Preuzmite Automator-Setup-{CURRENT_VERSION}.msi
+              </a>
+              <a href="/Automator-Uputstvo.pdf" download className="btn btn-ghost">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>
+                </svg>
+                Preuzmite uputstvo (PDF)
+              </a>
+            </div>
             <p className="mt-4 text-[12px] text-fog-700">
               Preuzimanjem prihvatate Uslove korišćenja. SHA-256 kontrolni zbir dostupan ispod.
             </p>
