@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "Preuzmite najnoviju verziju Automatora za Windows.",
 };
 
-const CURRENT_VERSION = "1.0.2";
+const CURRENT_VERSION = "1.0.3";
 const RELEASE_DATE = "20. april 2026.";
 
 const requirements = [
@@ -20,7 +20,7 @@ const requirements = [
 
 const changelog = [
   {
-    version: "1.0.2",
+    version: "1.0.3",
     date: "20. april 2026.",
     isLatest: true,
     changes: [
