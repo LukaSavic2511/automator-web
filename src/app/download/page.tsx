@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   description: "Preuzmite najnoviju verziju Automatora za Windows.",
 };
 
-const CURRENT_VERSION = "1.0.3";
-const RELEASE_DATE = "20. april 2026.";
+const CURRENT_VERSION = "1.0.4";
+const RELEASE_DATE = "14. oktobar 2026.";
 
 const requirements = [
   { label: "OS", value: "Windows 10 ili Windows 11 (64-bit)" },
@@ -20,8 +20,8 @@ const requirements = [
 
 const changelog = [
   {
-    version: "1.0.3",
-    date: "20. april 2026.",
+    version: "1.0.4",
+    date: "14. oktobar 2026.",
     isLatest: true,
     changes: [
       "Inicijalno javno izdanje",
