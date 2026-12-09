@@ -83,7 +83,7 @@ export default function DocsPage() {
           <p className="text-fog-500 text-[14px] leading-relaxed mb-4">
             Preuzmite najnoviju instalaciju sa{" "}
             <Link href="/download" className="text-brand-400 hover:underline">stranice za preuzimanje</Link>.
-            Pokrenite <span className="font-mono text-fog-300 text-[13px]">Automator-Setup-1.0.0.msi</span>.
+            Pokrenite <span className="font-mono text-fog-300 text-[13px]">AutomatorSetup.msi</span>.
           </p>
           <div className="card p-4 text-[13px]">
             <p className="text-fog-500 mb-2">Instalacija automatski:</p>

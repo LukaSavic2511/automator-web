@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { INSTALLER_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Preuzimanje",
   description: "Preuzmite najnoviju verziju Automatora za Windows.",
 };
 
-const CURRENT_VERSION = "1.0.4";
-const RELEASE_DATE = "14. oktobar 2026.";
+const CURRENT_VERSION = "1.0.6";
+const RELEASE_DATE = "9. decembar 2026.";
 
 const requirements = [
   { label: "OS", value: "Windows 10 ili Windows 11 (64-bit)" },
@@ -20,17 +21,17 @@ const requirements = [
 
 const changelog = [
   {
-    version: "1.0.4",
-    date: "14. oktobar 2026.",
+    version: "1.0.6",
+    date: "9. decembar 2026.",
     isLatest: true,
     changes: [
-      "Inicijalno javno izdanje",
-      "Parsiranje PDF faktura sa automatskim prepoznavanjem polja",
-      "Konverzija bankovskih izvoda u XML",
-      "Watch folder mod sa obradom u realnom vremenu",
-      "Podrška za UBL 2.1 XML izlazni format",
-      "Konfiguracija za više kompanija",
-      "Mod u pozadini (system tray)",
+      "Fiskalni računi: iznosi i PDV se preuzimaju direktno sa specifikacije računa na SUF portalu",
+      "Fiskalni računi: jedinica mere za svaku stavku",
+      "Stabilnija veza sa SUF portalom — automatski ponovni pokušaj kad portal sporo odgovara",
+      "XML: svaka stavka dobija PDV kategoriju svoje stope",
+      "Ikonica u traci ostaje crvena posle greške, sve do sledeće uspešne obrade",
+      "Jasnija poruka kad je mesečni limit potrošen, a posebna kad dokument ne staje u preostali limit",
+      "Pouzdanije ponovno slanje kod privremenih grešaka servera",
     ],
   },
 ];
@@ -65,11 +66,11 @@ export default function DownloadPage() {
               Windows instalacija · 63 MB · Uključuje .NET 9 runtime
             </p>
             <div className="flex flex-col items-center gap-3">
-              <a href="/AutomatorSetup.msi" download className="btn btn-primary">
+              <a href={INSTALLER_URL} className="btn btn-primary">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 4v12m0 0 4-4m-4 4-4-4M4 19h16"/>
                 </svg>
-                Preuzmite Automator-Setup-{CURRENT_VERSION}.msi
+                Preuzmite AutomatorSetup.msi
               </a>
               <a href="/Automator-Uputstvo.pdf" download className="btn btn-ghost">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

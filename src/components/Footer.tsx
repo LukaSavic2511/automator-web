@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark } from "./LogoMark";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 function FooterCol({ title, items }: { title: string; items: { label: string; href: string }[] }) {
   return (
@@ -57,7 +58,7 @@ export function Footer() {
           <FooterCol
             title="Kompanija"
             items={[
-              { label: "Kontakt", href: "mailto:podrska@automator.rs" },
+              { label: "Kontakt", href: `mailto:${CONTACT_EMAIL}` },
               { label: "Privatnost", href: "#" },
               { label: "Uslovi korišćenja", href: "#" },
             ]}

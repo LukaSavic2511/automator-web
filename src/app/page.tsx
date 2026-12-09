@@ -472,12 +472,8 @@ function TrialCTA() {
           </div>
 
           <div className="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <div className="flex items-center gap-2 bg-ink-100 border border-white/[0.08] rounded-lg px-3 py-2.5 flex-1">
-              <IcMail size={15} className="text-fog-600 shrink-0" />
-              <span className="text-[14px] text-fog-700 select-none">vase.ime@firma.rs</span>
-            </div>
             <Link href="/trial" className="btn btn-primary justify-center">
-              Kreirajte nalog
+              Prijavite se za trial
               <IcArrow size={15} />
             </Link>
           </div>

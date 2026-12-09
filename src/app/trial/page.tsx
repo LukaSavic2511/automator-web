@@ -91,9 +91,9 @@ export default function TrialPage() {
           <div className="card p-8 relative overflow-hidden">
             <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-brand-500/[0.08] blur-3xl pointer-events-none" />
             <div className="relative">
-              <h2 className="text-[19px] font-semibold text-white mb-1">Kreirajte nalog</h2>
+              <h2 className="text-[19px] font-semibold text-white mb-1">Prijavite se za trial</h2>
               <p className="text-[13.5px] text-fog-500 mb-6">
-                Traje 30 sekundi. Javićemo vam se sa pristupom.
+                Pošaljite nam kratak mejl. Javićemo vam se sa pristupom.
               </p>
               <TrialForm />
             </div>

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "sr_RS",
-    url: process.env.NEXT_PUBLIC_APP_URL,
+    url: "https://automator.rs",
     siteName: "Automator",
     title: "Automator — PDF u XML za srpsko računovodstvo",
     description: "Automatizujte konverziju PDF faktura u XML za srpske ERP sisteme.",
